@@ -1,24 +1,4 @@
-# InterviewPreparation
-
-<details>
-<summary>Interface And Abstraction</summary>
-
-Interface | Abstraction 
------- | ----- 
-| **Interface** keyword is used.  | **abstract** keyword is used to define abstract class. |
-| Interface is not a class | Abstract is a class. |
-| Interface are implemented | Abstract class are inherited. |
-| A class can inherit from more than one interface. ex. ```public class AV : IAV1, IAV2, IAV3{} ``` | A class can extend only one abstract class. |
-| Allow multiple inheritance.| Abstract classes do not allow multiple inheritance |
-| In interfaces, the body is definitely not found. The body is created in the inherited subclass. | Methods in abstract classes can have bodies or are marked abstract and override in the inheriting class. |
-| Does not contain the constructor and static members. | Can contain the constructor and static members. |
-| All elements in Interface must be implemented in subclass. | In abstract classes, only abstract elements must be overridden in subclasses. Unsigned members do not have to be in subclasses. In this way, code clutter is avoided by keeping only the common features in the subclasses. |
-| An interface can not have access modifier, by default all is public. and we define these in implemented class. | All access modifier is accepted.  |
-
-</details>
-
-<details>
-<summary>Filters</summary>
+# Filters
 
 > Filters allow us to run custom code before or after executing the action method. They provide ways to do common repetitive tasks on our action method. The filters are invoked on certain stages in the request processing pipeline.
  
@@ -63,11 +43,9 @@ public IActionResult About()
 References: <br>
 
 - [https://www.c-sharpcorner.com/article/working-with-filters-in-asp-net-core-mvc](https://www.c-sharpcorner.com/article/working-with-filters-in-asp-net-core-mvc/)
+---
 
-</details>
-
-<details>
-<summary>Ref and Out</summary>
+# Ref and Out
 
 - ref tells the compiler that the object is initialized before entering the function, while out tells the compiler that the object will be initialized inside the function.
 
@@ -85,65 +63,9 @@ References: <br>
 
 References:
 - [https://www.c-sharpcorner.com/UploadFile/ff2f08/ref-vs-out-keywords-in-C-Sharp/](https://www.c-sharpcorner.com/UploadFile/ff2f08/ref-vs-out-keywords-in-C-Sharp/)
+---
 
-</details>
-
-<details>
-<summary> Polymorphism </summary>
-
-- Polymorphism means "one name many forms"
-- In other words, one object has many forms or has one name with multiple functionalities.
-
-### Types of Polymorphism
-
-_There are two types of polymorphism in C#:_
-- Static / Compile Time Polymorphism / Early binding
-    - Overloading is the concept in which method names are the same with different parameters. 
-    - The method/function has the same name but different signatures in overloading.
-```c#
-public class TestData
-{
-    public int Add(int a, int b, int c)
-    {
-        return a + b + c;
-    }
-    public int Add(int a, int b)
-    {
-        return a + b;
-    }
-}
-```
-- Dynamic / Runtime Polymorphism / late binding
-    - When overriding a method, you change the behavior of the method for the derived class.
-
-
-![](https://camo.githubusercontent.com/40913eb9b10c9753e24d704451994e1b0887620b59c525eabc7c90639a84c867/68747470733a2f2f66346e33783663352e737461636b7061746863646e2e636f6d2f55706c6f616446696c652f6666326630382f756e6465727374616e64696e672d706f6c796d6f72706869736d2d696e2d432d53686172702f496d616765732f706c6f796d6f72706869736d2e6a7067)
-
-
-### Other points about polymorphism:
-
-    Method Overriding differs from shadowing.
-    Using the "new" keyword, we can hide the base class member."
-    We can prevent a derived class from overriding virtual members.
-    We can access a base class virtual member from the derived class
-
-***In C#, by default, all the members of a class are sealed and cannot be redefined in the derived class. Use the virtual keyword with a member of the base class to make it overridable, and use the override keyword in the derived class to indicate that this member of the base class is being redefined in the derived class***
-
-### Rules for Overriding:
-
-    A method, property, indexer, or event can be overridden in the derived class.
-    Static methods cannot be overridden.
-    Must use virtual keyword in the base class methods to indicate that the methods can be overridden.
-    Must use the override keyword in the derived class to override the base class method.
-
-
-References:
-- [https://www.c-sharpcorner.com/UploadFile/ff2f08/understanding-polymorphism-in-C-Sharp/](https://www.c-sharpcorner.com/UploadFile/ff2f08/understanding-polymorphism-in-C-Sharp/)
-- [https://www.tutorialsteacher.com/csharp/method-overriding](https://www.tutorialsteacher.com/csharp/method-overriding)
-</details>
-
-<details>
-<summary>Boxing and Unboxing</summary>
+# Boxing and Unboxing
 
 - Boxing
     - The conversion of value type to reference type is known as boxing.
@@ -155,11 +77,8 @@ References:
 
 References:
 - [https://www.tutorialsteacher.com/articles/boxing-unboxing-in-csharp](https://www.tutorialsteacher.com/articles/boxing-unboxing-in-csharp)
-
-</details>
-
-<details>
-<summary>DI</summary>
+---
+# DI
 
 - It is a design pattern that allows objects to depend on other objects, called dependencies, without creating them directly.
 - It is a software design pattern which enables the development of loosely coupled code. Through DI, you can decrease tight coupling between software components. It is also known as Inversion-of-Control.
@@ -177,14 +96,10 @@ References:
 - Singleton Service
     - Singleton service is only created when it is called for the first time. In the next subsequent requests, the same instance is provided. 
 
----
-References
+### References
 - [https://stackify.com/dependency-injection-c-sharp/](https://stackify.com/dependency-injection-c-sharp/)
 
-</details>
-
-<details>
-<summary>What are the features of C#?</summary>
+# What are the features of C#?
 
 1. Object-Oriented Programming
 ```
@@ -232,8 +147,23 @@ Language Integrated Query (LINQ) is a powerful feature in C# that allows develop
 C# includes support for asynchronous programming, which allows developers to write code that can execute concurrently without blocking the main thread.
 ```
 
-<details>
-<summary>What is Asynchronous and synchronous with example in c#</summary>
+8. Exception Handling
+```
+C# includes robust exception handling capabilities that allow developers to handle and recover from runtime errors in a structured manner.
+```
+
+9. Delegates and Events
+```
+C# supports the use of delegates and events, which are used for implementing callback functions and event-driven programming.
+```
+
+10. Security Features
+```
+C# includes security features such as code access security, which helps protect against malicious code execution, and cryptography, which allows for secure communication and data storage.
+```
+---
+# What is Asynchronous and synchronous with example in c#
+
 
 - Synchronous refers to an operation that blocks the execution of the program until the operation completes
 
@@ -283,21 +213,8 @@ public static async Task<string> GetDataFromWebAsync()
 ```
 > In the above code, the `Main` method makes a call to the `GetDataFromWebAsync` method, which makes an asynchronous web request to retrieve some data. Since this operation is asynchronous, the execution of the program is not blocked and the program continues executing other operations while the web request is being made in the background. The program then waits for the result of the asynchronous operation using the `await` keyword, which does not block the execution of the program but instead waits for the result to become available before continuing to execute the next line of code.
 
-</details>
-
-
-8. Exception Handling
-```
-C# includes robust exception handling capabilities that allow developers to handle and recover from runtime errors in a structured manner.
-```
-
-9. Delegates and Events
-```
-C# supports the use of delegates and events, which are used for implementing callback functions and event-driven programming.
-```
-
-<details>
-<summary>Click here for more</summary>
+---
+# Delegates and Events
 
 - A `delegate` is a type that represents a reference to a method with a particular parameter list and return type
 ```c#
@@ -361,19 +278,7 @@ public static void OnButtonClicked(object sender, EventArgs e)
 }
 
 ```
-
-</details></br>
-
-10. Security Features
-```
-C# includes security features such as code access security, which helps protect against malicious code execution, and cryptography, which allows for secure communication and data storage.
-```
-
-</details>
-
-<details>
-<summary>what is signature of method in c#</summary>
+---
+# what is signature of method in c#
 
 - The signature of a method in C# consists of its name and the types of its parameters. The return type of the method is not considered part of its signature.
-
-</details>
