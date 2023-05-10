@@ -40,16 +40,16 @@
                  components that can be used separately or combined to create larger applications. 
                  This makes it easier to develop and maintain complex applications.
 
-    4. High Performance: .NET Core is designed for high performance, with features such as just-in-time (JIT) compilation 
-                         and efficient memory management. It also includes support for asynchronous programming, 
-                         which allows developers to build highly responsive and scalable applications.
+    4. High Performance: .NET Core is designed for high performance, with features such as just-in-time (JIT) 
+            compilation and efficient memory management. It also includes support for asynchronous programming, 
+            which allows developers to build highly responsive and scalable applications.
 
     5. Security: .NET Core includes built-in security features, such as data encryption, authentication, 
                  and authorization, to help protect applications and data from attacks.
 
-    6. Developer Productivity: .NET Core includes a rich set of libraries and tools that simplify application development,
-                               including Visual Studio, Visual Studio Code, and the .NET Core CLI. It also supports multiple 
-                               programming languages, including C#, F#, and Visual Basic.
+    6. Developer Productivity: .NET Core includes a rich set of libraries and tools that simplify application 
+           development, including Visual Studio, Visual Studio Code, and the .NET Core CLI. 
+           It also supports multiple programming languages, including C#, F#, and Visual Basic.
 
 > Overall, these characteristics make .NET Core a popular choice for building modern, high-performance applications that can run on different platforms and devices.
 
