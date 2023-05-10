@@ -15,11 +15,17 @@
 > With its modular architecture and cross-platform capabilities, it is a versatile framework that can be used for a wide range of applications.
 
 ## Modular Architecture
-    Modular architecture, also known as modular design, is an architectural style that emphasizes the separation of a system into independent, self-contained modules or components. In a modular architecture, each module is designed to perform a specific function or task, and can be combined with other modules to create a larger system.
+    Modular architecture, also known as modular design, is an architectural style that emphasizes the separation of a system into
+    independent, self-contained modules or components. In a modular architecture, each module is designed to perform a specific
+    function or task, and can be combined with other modules to create a larger system.
 
-    The main goal of modular architecture is to improve system maintainability, scalability, and flexibility by breaking down a complex system into smaller, more manageable parts. Each module can be developed and tested independently, and can be replaced or updated without affecting the rest of the system.
+    The main goal of modular architecture is to improve system maintainability, scalability, and flexibility by breaking down a complex
+    system into smaller, more manageable parts. Each module can be developed and tested independently, and can be replaced or updated
+    without affecting the rest of the system.
 
-    In a modular architecture, the modules communicate with each other through well-defined interfaces, which specify how data and information are exchanged between the modules. This helps to reduce coupling between modules, and allows for easier integration and testing.
+    In a modular architecture, the modules communicate with each other through well-defined interfaces, which specify how data and
+    information are exchanged between the modules. This helps to reduce coupling between modules, and allows for easier integration and
+    testing.
 ---
 # Characteristics of .NET Core
 > .NET Core is a popular open-source cross-platform framework developed by Microsoft for building modern applications. Here are some of the important characteristics of .NET Core:
