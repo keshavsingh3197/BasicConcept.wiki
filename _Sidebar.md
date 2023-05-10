@@ -8,12 +8,22 @@
     * [Delegates and Events](./c%23#delegates-and-events)
     * [what is signature of method in c#](./c%23#what-is-signature-of-method-in-c)
 ---
-# OOPs
+* [.Net](./Dot_Net)
+    * [Common uses](./Dot_Net#common-uses-of-net-core)
+    * [Modular Architecture](./Dot_Net#modular-architecture)
+    * [Characteristics](./Dot_Net#characteristics-of-net-core)
+    * [ASP.NET Core](./Dot_Net#what-is-aspnet-core)
+---
+* [OOPs](./OOP)
+    * [Interface and Abstraction ](./OOP#interface-and-abstraction)
+    * [Polymorphism](./OOP#polymorphism)
+        * [Types of Polymorphism](./OOP#types-of-polymorphism)
+        * [Other points about polymorphism:](./OOP#other-points-about-polymorphism)
+        * [Rules for Overriding](./OOP#rules-for-overriding)
+---
+* [AWS](./AWS)
 
 ---
-# AWS
-
----
-# AZURE DEVOPS
+* [AZURE DEVOPS](./Azure-DevOps)
 
 ---
