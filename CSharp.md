@@ -282,3 +282,24 @@ public static void OnButtonClicked(object sender, EventArgs e)
 # what is signature of method in c#
 
 - The signature of a method in C# consists of its name and the types of its parameters. The return type of the method is not considered part of its signature.
+---
+
+# Comments
+> In c#, there are three types of comments available, those are
+- Single-line Comments
+```c#
+// Single Line Comment 
+```
+
+- Multi-line Comments
+```c#
+/* Multi Line Comment */
+```
+- XML Comments
+```c#
+///<summary>
+/// This class does something.
+///</summary>
+```
+---
+
