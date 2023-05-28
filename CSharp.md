@@ -427,15 +427,14 @@ C ASCII value 67
 
 Following are the important points which we need to remember about indexers in c#.
 
-```text
 - In c#, the indexer is a special type of property, allowing instances of a class or structure to be indexed same as an array.
 - In c#, the indexer is same as the property, but the only difference is, the indexer will define with this keyword along with the square bracket and parameters.
 - Indexers can be overloaded by having different signatures.
 - Indexers cannot be a static member as it’s an instance member of the class.
 - Passing indexer value as a ref or out parameter is not supported.
-```
 
 > In C#, indexers are instance members that allow objects of a class to be indexed in a similar way as arrays. They cannot be declared as static because they are used to access or modify the data of individual instances of a class, not shared data across all instances.
+>
 > References
 
 - [https://www.tutlane.com/tutorial/csharp/csharp-indexer](https://www.tutlane.com/tutorial/csharp/csharp-indexer)
