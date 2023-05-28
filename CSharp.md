@@ -1,25 +1,31 @@
-# Filters
+# C_Sharp
+
+## Filters
 
 > Filters allow us to run custom code before or after executing the action method. They provide ways to do common repetitive tasks on our action method. The filters are invoked on certain stages in the request processing pipeline.
- 
- - Authorization FIlter
- - Resource Filter
- - Action Filter
- - Result Filter
- - Exception Filter
 
-### A filter can be added to the pipeline at one of three scopes: 
-- by action method, 
-- by controller class or 
-- globally (which be applied to all the controller and actions). 
+- Authorization FIlter
+- Resource Filter
+- Action Filter
+- Result Filter
+- Exception Filter
+
+### A filter can be added to the pipeline at one of three scopes
+
+- by action method,
+- by controller class or
+- globally (which be applied to all the controller and actions).
+
 > We need to register filters in to the MvcOption.Filters collection within ConfigureServices method.
 
-![](https://camo.githubusercontent.com/4711bb74ccf3f761f71bec058afa51a2d7c5aae62b3a7d2ea384b36a04349955/68747470733a2f2f66346e33783663352e737461636b7061746863646e2e636f6d2f61727469636c652f776f726b696e672d776974682d66696c746572732d696e2d6173702d6e65742d636f72652d6d76632f496d616765732f312e706e67)
+![Filter types overview](https://camo.githubusercontent.com/4711bb74ccf3f761f71bec058afa51a2d7c5aae62b3a7d2ea384b36a04349955/68747470733a2f2f66346e33783663352e737461636b7061746863646e2e636f6d2f61727469636c652f776f726b696e672d776974682d66696c746572732d696e2d6173702d6e65742d636f72652d6d76632f496d616765732f312e706e67)
 
-![](https://camo.githubusercontent.com/cc25260ca6c4b609ad9403e297a7a304b0395e03e3d3e4ca3726f0fc95f8fe17/68747470733a2f2f66346e33783663352e737461636b7061746863646e2e636f6d2f61727469636c652f776f726b696e672d776974682d66696c746572732d696e2d6173702d6e65742d636f72652d6d76632f496d616765732f322e706e67)
+![Implementation of filter overview](https://camo.githubusercontent.com/cc25260ca6c4b609ad9403e297a7a304b0395e03e3d3e4ca3726f0fc95f8fe17/68747470733a2f2f66346e33783663352e737461636b7061746863646e2e636f6d2f61727469636c652f776f726b696e672d776974682d66696c746572732d696e2d6173702d6e65742d636f72652d6d76632f496d616765732f322e706e67)
 
-### We can apply our filter to the controller class or action method using one of the following, 
+### We can apply our filter to the controller class or action method using one of the following
+
 - ServiceFilterAttribute
+
 ```c#
 [ServiceFilter(typeof(ExampleFilterWithDI))]  
 public IActionResult Index()  
@@ -27,9 +33,11 @@ public IActionResult Index()
     return View();  
 }
 ```
+
 - TypeFilterAttribute
-    - It is very similar to ServiceFilterAttribute and also implemented from IFilterFactory interface.
-    - The "TypeFilterAttribute" can be optionally accept constructor arguments for the type. 
+  - It is very similar to ServiceFilterAttribute and also implemented from IFilterFactory interface.
+  - The "TypeFilterAttribute" can be optionally accept constructor arguments for the type.
+
 ```c#
 [TypeFilter(typeof(ExampleFilterAttribute), Arguments = new object[] {"Argument if any" })]  
 public IActionResult About()  
@@ -37,139 +45,162 @@ public IActionResult About()
     return View();  
 }
 ```
+
 - IFilterFactory implemented on attribute
 
-
-References: <br>
+References: <br \>
 
 - [https://www.c-sharpcorner.com/article/working-with-filters-in-asp-net-core-mvc](https://www.c-sharpcorner.com/article/working-with-filters-in-asp-net-core-mvc/)
+
 ---
 
-# Ref and Out
+## Ref and Out
 
 - ref tells the compiler that the object is initialized before entering the function, while out tells the compiler that the object will be initialized inside the function.
 
 - So while ref is two-ways, out is out-only.
 
-
 | Ref | Out |
 | --- | --- |
-| The parameter or argument must be initialized first before it is passed to ref. |	It is not compulsory to initialize a parameter or argument before it is passed to an out. |
-| It is not required to assign or initialize the value of a parameter (which is passed by ref) before returning to the calling method. | 	A called method is required to assign or initialize a value of a parameter (which is passed to an out) before returning to the calling method. |
-| Passing a parameter value by Ref is useful when the called method is also needed to modify the pass parameter. |	Declaring a parameter to an out method is useful when multiple values need to be returned from a function or method. |
-| It is not compulsory to initialize a parameter value before using it in a calling method. |	A parameter value must be initialized within the calling method before its use. |
+| The parameter or argument must be initialized first before it is passed to ref. | It is not compulsory to initialize a parameter or argument before it is passed to an out. |
+| It is not required to assign or initialize the value of a parameter (which is passed by ref) before returning to the calling method. |  A called method is required to assign or initialize a value of a parameter (which is passed to an out) before returning to the calling method. |
+| Passing a parameter value by Ref is useful when the called method is also needed to modify the pass parameter. | Declaring a parameter to an out method is useful when multiple values need to be returned from a function or method. |
+| It is not compulsory to initialize a parameter value before using it in a calling method. | A parameter value must be initialized within the calling method before its use. |
 | When we use REF, data can be passed bi-directionally. | When we use OUT data is passed only in a unidirectional way (from the called method to the caller method). |
 | Both ref and out are treated differently at run time and they are treated the same at compile time. |
 
 References:
+
 - [https://www.c-sharpcorner.com/UploadFile/ff2f08/ref-vs-out-keywords-in-C-Sharp/](https://www.c-sharpcorner.com/UploadFile/ff2f08/ref-vs-out-keywords-in-C-Sharp/)
+
 ---
 
-# Boxing and Unboxing
+## Boxing and Unboxing
 
 - Boxing
-    - The conversion of value type to reference type is known as boxing.
-![](https://camo.githubusercontent.com/c9821116564e899b1028d1a2877dd3247c1d98abf5c497b79c61a8f939958f42/68747470733a2f2f7777772e7475746f7269616c73746561636865722e636f6d2f436f6e74656e742f696d616765732f61727469636c65732f6373686172702f626f78696e672e504e47)
+  - The conversion of value type to reference type is known as boxing.
+![Boxing](https://camo.githubusercontent.com/c9821116564e899b1028d1a2877dd3247c1d98abf5c497b79c61a8f939958f42/68747470733a2f2f7777772e7475746f7269616c73746561636865722e636f6d2f436f6e74656e742f696d616765732f61727469636c65732f6373686172702f626f78696e672e504e47)
 
 - Unboxing
-    - The conversion of reference type to value is known as unboxing.
-![](https://camo.githubusercontent.com/cfe6e987e2db984639001d98acc69faeda0a4d8626d8abdf3dd54f4fdaad6cc1/68747470733a2f2f7777772e7475746f7269616c73746561636865722e636f6d2f436f6e74656e742f696d616765732f61727469636c65732f6373686172702f756e626f78696e672e504e47)
+  - The conversion of reference type to value is known as unboxing.
+![UnBoxing](https://camo.githubusercontent.com/cfe6e987e2db984639001d98acc69faeda0a4d8626d8abdf3dd54f4fdaad6cc1/68747470733a2f2f7777772e7475746f7269616c73746561636865722e636f6d2f436f6e74656e742f696d616765732f61727469636c65732f6373686172702f756e626f78696e672e504e47)
 
 References:
+
 - [https://www.tutorialsteacher.com/articles/boxing-unboxing-in-csharp](https://www.tutorialsteacher.com/articles/boxing-unboxing-in-csharp)
+
 ---
-# DI
+
+## DI
 
 - It is a design pattern that allows objects to depend on other objects, called dependencies, without creating them directly.
 - It is a software design pattern which enables the development of loosely coupled code. Through DI, you can decrease tight coupling between software components. It is also known as Inversion-of-Control.
 
-### There are three types of DIs:
+### There are three types of DIs
+
+```text
     Constructor Injection
     Setter Injection
     Method Injection
+```
 
-### There are 3 types of lifetimes supported by ASP.NET Core for the dependency injection,
+### There are 3 types of lifetimes supported by ASP.NET Core for the dependency injection
+
 - Transient Service
-    - New instance transient service is created whenever the service is requested.
+  - New instance transient service is created whenever the service is requested.
 - Scoped Service
-    - Created once per scope; i.e., web request.or any unit of work.
+  - Created once per scope; i.e., web request.or any unit of work.
 - Singleton Service
-    - Singleton service is only created when it is called for the first time. In the next subsequent requests, the same instance is provided. 
+  - Singleton service is only created when it is called for the first time. In the next subsequent requests, the same instance is provided.
 
 ### References
+
 - [https://stackify.com/dependency-injection-c-sharp/](https://stackify.com/dependency-injection-c-sharp/)
 
-# What are the features of C#?
+## What are the features of C#?
 
 1. Object-Oriented Programming
-```
-C# is an object-oriented programming (OOP) language. It supports features such as classes, objects, encapsulation, inheritance, and polymorphism.
-```
+
+    ```text
+    C# is an object-oriented programming (OOP) language. It supports features such as classes, objects, encapsulation, inheritance, and polymorphism.
+    ```
 
 2. Type Safety
-```
-It is a type-safe language, which means that it enforces type checking at compile time to ensure that variables are used only in the ways intended by the programmer. Example:-
-```
-```C#
-int x = 10;   // declaring an integer variable and initializing it with value 10
-string str = "Hello, World!";   // declaring a string variable and initializing it with a string value
 
-// We cannot assign a string value to an integer variable:
-x = str;   // This will result in a compilation error
+    ```text
+    It is a type-safe language, which means that it enforces type checking at compile time to ensure that variables are used only in the ways intended by the programmer. Example:-
+    ```
 
-// Similarly, we cannot call a method on a variable that doesn't support it:
-int y = 5;
-y.ToUpper();   // This will result in a compilation error since ToUpper() method 
-```
+    ```C#
+    int x = 10;   // declaring an integer variable and initializing it with value 10
+    string str = "Hello, World!";   // declaring a string variable and initializing it with a string value
+
+    // We cannot assign a string value to an integer variable:
+    x = str;   // This will result in a compilation error
+
+    // Similarly, we cannot call a method on a variable that doesn't support it:
+    int y = 5;
+    y.ToUpper();   // This will result in a compilation error since ToUpper() method 
+    ```
 
 3. Garbage Collection
-```
-C# includes automatic garbage collection, which automatically frees up memory that is no longer being used by the program.
-```
+
+    ```text
+    C# includes automatic garbage collection, which automatically frees up memory that is no longer being used by the program.
+    ```
 
 4. Cross-Platform Support
-``` 
-C# can be used to develop applications for a wide range of platforms, including Windows, macOS, Linux, and mobile devices.
-```
 
-5. Language Interoperability 
-```
-C# can interoperate with other programming languages, including C, C++, and Visual Basic.
-```
+    ```text
+    C# can be used to develop applications for a wide range of platforms, including Windows, macOS, Linux, and mobile devices.
+    ```
+
+5. Language Interoperability
+
+    ```text
+    C# can interoperate with other programming languages, including C, C++, and Visual Basic.
+    ```
 
 6. LINQ
-```
-Language Integrated Query (LINQ) is a powerful feature in C# that allows developers to query and manipulate data from different data sources using a uniform syntax.
-```
+
+    ```text
+    Language Integrated Query (LINQ) is a powerful feature in C# that allows developers to query and manipulate data from different data sources using a uniform syntax.
+    ```
 
 7. Asynchronous Programming
-```
-C# includes support for asynchronous programming, which allows developers to write code that can execute concurrently without blocking the main thread.
-```
+
+    ```text
+    C# includes support for asynchronous programming, which allows developers to write code that can execute concurrently without blocking the main thread.
+    ```
 
 8. Exception Handling
-```
-C# includes robust exception handling capabilities that allow developers to handle and recover from runtime errors in a structured manner.
-```
+
+    ```text
+    C# includes robust exception handling capabilities that allow developers to handle and recover from runtime errors in a structured manner.
+    ```
 
 9. Delegates and Events
-```
-C# supports the use of delegates and events, which are used for implementing callback functions and event-driven programming.
-```
+
+    ```text
+    C# supports the use of delegates and events, which are used for implementing callback functions and event-driven programming.
+    ```
 
 10. Security Features
-```
-C# includes security features such as code access security, which helps protect against malicious code execution, and cryptography, which allows for secure communication and data storage.
-```
----
-# What is Asynchronous and synchronous with example in c#
 
+    ```text
+    C# includes security features such as code access security, which helps protect against malicious code execution, and cryptography, which allows for secure communication and data storage.
+    ```
+
+---
+
+### What is Asynchronous and synchronous with example
 
 - Synchronous refers to an operation that blocks the execution of the program until the operation completes
 
 - Asynchronous, on the other hand, refers to an operation that does not block the execution of the program but instead executes in the background, allowing the program to continue executing other operations.
 
-### Here's an example of synchronous code in C#:
+### Here's an example of synchronous code
+
 ```c#
 public static void Main()
 {
@@ -187,9 +218,11 @@ public static string GetDataFromWeb()
 }
 
 ```
+
 > In the above code, the `Main` method makes a call to the `GetDataFromWeb` method, which makes a web request to retrieve some data. Since this operation is synchronous, the execution of the program is blocked until the web request completes and returns the data. Only then does the program continue to execute the next line of code.
 
-### Here's an example of asynchronous code in C#:
+### Here's an example of asynchronous code
+
 ```c#
 public static async Task Main()
 {
@@ -211,12 +244,15 @@ public static async Task<string> GetDataFromWebAsync()
     return result;
 }
 ```
+
 > In the above code, the `Main` method makes a call to the `GetDataFromWebAsync` method, which makes an asynchronous web request to retrieve some data. Since this operation is asynchronous, the execution of the program is not blocked and the program continues executing other operations while the web request is being made in the background. The program then waits for the result of the asynchronous operation using the `await` keyword, which does not block the execution of the program but instead waits for the result to become available before continuing to execute the next line of code.
 
 ---
-# Delegates and Events
+
+## Delegates and Events
 
 - A `delegate` is a type that represents a reference to a method with a particular parameter list and return type
+
 ```c#
 public delegate int BinaryOperation(int x, int y);
 
@@ -249,6 +285,7 @@ public static void Main()
 ```
 
 - An `event` is a construct built on top of delegates that allows objects to be notified when an event occurs.
+
 ```c#
 public class Button
 {
@@ -278,28 +315,41 @@ public static void OnButtonClicked(object sender, EventArgs e)
 }
 
 ```
+
 ---
-# what is signature of method in c#
+
+## Method signature
 
 - The signature of a method in C# consists of its name and the types of its parameters. The return type of the method is not considered part of its signature.
+
 ---
 
-# Comments
+## Comments
+
 > In c#, there are three types of comments available, those are
+
 - Single-line Comments
+
 ```c#
 // Single Line Comment 
 ```
 
 - Multi-line Comments
+
 ```c#
 /* Multi Line Comment */
 ```
+
 - XML Comments
+
 ```c#
 ///<summary>
 /// This class does something.
 ///</summary>
 ```
+
 ---
+
+## Indexer
+
 

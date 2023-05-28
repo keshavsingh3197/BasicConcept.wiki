@@ -1,5 +1,7 @@
 # Common uses of .NET Core
+>
 > .NET Core is a popular open-source cross-platform framework developed by Microsoft for building modern applications. Here are some of the common uses of .NET Core:
+
 - **Web Development**: .NET Core is widely used for building web applications, including web APIs, web services, and web applications. With its modular architecture, it allows developers to create scalable and high-performance web applications.
 
 - **Desktop Application Development**: .NET Core can be used for building desktop applications, such as Windows Forms and WPF applications. It provides a rich set of libraries and tools that simplify desktop application development.
@@ -15,6 +17,7 @@
 > With its modular architecture and cross-platform capabilities, it is a versatile framework that can be used for a wide range of applications.
 
 ## Modular Architecture
+
     Modular architecture, also known as modular design, is an architectural style that emphasizes the separation of 
     a system into independent, self-contained modules or components. In a modular architecture, each module is 
     designed to perform a specific function or task, and can be combined with other modules to create a larger system.
@@ -27,7 +30,9 @@
     how data and information are exchanged between the modules. This helps to reduce coupling between modules, and 
     allows for easier integration and testing.
 ---
-# Characteristics of .NET Core
+
+## Characteristics of .NET Core
+>
 > .NET Core is a popular open-source cross-platform framework developed by Microsoft for building modern applications. Here are some of the important characteristics of .NET Core:
 
     1. Cross-Platform: .NET Core is designed to work on multiple platforms, including Windows, macOS, and Linux.
@@ -54,7 +59,9 @@
 > Overall, these characteristics make .NET Core a popular choice for building modern, high-performance applications that can run on different platforms and devices.
 
 ---
-# What is ASP.NET Core
+
+## What is ASP.NET Core
+
     1. ASP.NET Core is a popular open-source web framework developed by Microsoft for building modern web applications.
     2. It released in 2016, is a redesign of ASP.NET also it is modular and leaner then ASP.NET.
     3. It is a cross-platform, high-performance framework that is designed to work on Windows, macOS, and Linux.

@@ -45,7 +45,7 @@ For example “Dog” is a real-life Object, which has some characteristics like
 
 ---
 
-# Interface and Abstraction
+## Interface and Abstraction
 
 Interface | Abstraction
 ------ | -----
@@ -90,7 +90,7 @@ public class TestData
 - Dynamic / Runtime Polymorphism / late binding
   - When overriding a method, you change the behavior of the method for the derived class.
 
-![](https://camo.githubusercontent.com/40913eb9b10c9753e24d704451994e1b0887620b59c525eabc7c90639a84c867/68747470733a2f2f66346e33783663352e737461636b7061746863646e2e636f6d2f55706c6f616446696c652f6666326630382f756e6465727374616e64696e672d706f6c796d6f72706869736d2d696e2d432d53686172702f496d616765732f706c6f796d6f72706869736d2e6a7067)
+![Late binding](https://camo.githubusercontent.com/40913eb9b10c9753e24d704451994e1b0887620b59c525eabc7c90639a84c867/68747470733a2f2f66346e33783663352e737461636b7061746863646e2e636f6d2f55706c6f616446696c652f6666326630382f756e6465727374616e64696e672d706f6c796d6f72706869736d2d696e2d432d53686172702f496d616765732f706c6f796d6f72706869736d2e6a7067)
 
 ### Other points about polymorphism
 
