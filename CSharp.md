@@ -48,7 +48,7 @@ public IActionResult About()
 
 - IFilterFactory implemented on attribute
 
-References: <br \>
+> References:
 
 - [https://www.c-sharpcorner.com/article/working-with-filters-in-asp-net-core-mvc](https://www.c-sharpcorner.com/article/working-with-filters-in-asp-net-core-mvc/)
 
@@ -69,7 +69,7 @@ References: <br \>
 | When we use REF, data can be passed bi-directionally. | When we use OUT data is passed only in a unidirectional way (from the called method to the caller method). |
 | Both ref and out are treated differently at run time and they are treated the same at compile time. |
 
-References:
+> References:
 
 - [https://www.c-sharpcorner.com/UploadFile/ff2f08/ref-vs-out-keywords-in-C-Sharp/](https://www.c-sharpcorner.com/UploadFile/ff2f08/ref-vs-out-keywords-in-C-Sharp/)
 
@@ -85,7 +85,7 @@ References:
   - The conversion of reference type to value is known as unboxing.
 ![UnBoxing](https://camo.githubusercontent.com/cfe6e987e2db984639001d98acc69faeda0a4d8626d8abdf3dd54f4fdaad6cc1/68747470733a2f2f7777772e7475746f7269616c73746561636865722e636f6d2f436f6e74656e742f696d616765732f61727469636c65732f6373686172702f756e626f78696e672e504e47)
 
-References:
+> References:
 
 - [https://www.tutorialsteacher.com/articles/boxing-unboxing-in-csharp](https://www.tutorialsteacher.com/articles/boxing-unboxing-in-csharp)
 
@@ -113,7 +113,7 @@ References:
 - Singleton Service
   - Singleton service is only created when it is called for the first time. In the next subsequent requests, the same instance is provided.
 
-### References
+> References
 
 - [https://stackify.com/dependency-injection-c-sharp/](https://stackify.com/dependency-injection-c-sharp/)
 
@@ -352,4 +352,90 @@ public static void OnButtonClicked(object sender, EventArgs e)
 
 ## Indexer
 
+- It allows instances of a class or structure to be indexed same like an array.
 
+```c#
+public class UserIndexer
+{
+    public Dictionary<string, string> Users = new Dictionary<string, string>();
+
+    public string this[string index]
+    {
+        get { return Users[index]; }
+        set { Users[index] = value; }
+    }
+}
+
+UserIndexer user = new();
+
+user["Name"] = "Keshav";
+user["password"] = "1234";
+
+
+Console.WriteLine($"Name: {user["Name"]}");
+Console.WriteLine($"Password: {user["password"]}");
+
+/*Output:
+Name: Keshav
+Password: 1234
+*/
+```
+
+### Overload Indexer
+
+```c#
+public class UserIndexer
+{
+    public Dictionary<string, string> Users = new();
+    public Dictionary<char, int> Chars = new();
+
+    public string this[string index]
+    {
+        get { return Users[index]; }
+        set { Users[index] = value; }
+    }
+
+    public int this[char index]
+    {
+        get { return Chars[index]; }
+        set { Chars[index] = value; }
+    }
+}
+
+UserIndexer user = new();
+
+user["Name"] = "Keshav";
+user["password"] = "1234";
+user['A'] = 65;
+user['C'] = 67;
+
+
+Console.WriteLine($"Name: {user["Name"]}");
+Console.WriteLine($"Password: {user["password"]}");
+Console.WriteLine($"A ASCII value {user['A']}");
+Console.WriteLine($"C ASCII value {user['C']}");
+
+/*Output:
+Name: Keshav
+Password: 1234
+A ASCII value 65
+C ASCII value 67
+*/
+```
+
+### C# Indexer Overview
+
+Following are the important points which we need to remember about indexers in c#.
+
+```text
+- In c#, the indexer is a special type of property, allowing instances of a class or structure to be indexed same as an array.
+- In c#, the indexer is same as the property, but the only difference is, the indexer will define with this keyword along with the square bracket and parameters.
+- Indexers can be overloaded by having different signatures.
+- Indexers cannot be a static member as it’s an instance member of the class.
+- Passing indexer value as a ref or out parameter is not supported.
+```
+
+> In C#, indexers are instance members that allow objects of a class to be indexed in a similar way as arrays. They cannot be declared as static because they are used to access or modify the data of individual instances of a class, not shared data across all instances.
+> References
+
+- [https://www.tutlane.com/tutorial/csharp/csharp-indexer](https://www.tutlane.com/tutorial/csharp/csharp-indexer)
