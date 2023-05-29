@@ -213,7 +213,7 @@ class User
      }
 ```
 
-#### C# Static Constructor
+#### 4. C# Static Constructor
 
 - In c#, Static Constructor is useful to perform a particular action only once throughout the application.
 - If we declare a constructor as static, it will be invoked only once, irrespective of the number of class instances.
@@ -275,6 +275,61 @@ namespace Tutlane
 ```
 
 ![static constructor](https://www.tutlane.com/images/csharp/csharp_static_constructor_example_result.PNG)
+
+#### 5. C# Private Constructor
+
+- It is useful in classes that contain only static members.
+- If a class contains one or more private constructors and no public constructors, then the other classes are not allowed to create an instance for that particular class except nested classes.
+
+```c#
+public class PrivateConstUser
+{
+    public int Num1 { get; set; }
+    public int Num2 { get; set; }
+    public int Total { get; set; }
+    public static string name, location;
+
+    // Prevent an automatic generation of the default constructor
+    private PrivateConstUser()
+    {
+        Console.WriteLine("I am private no parameter constructor");
+    }
+
+    private PrivateConstUser(string a)
+    {
+        Console.WriteLine("I am private pamaterized constructor, {0}", a);
+    }
+
+    PrivateConstUser(string a, int b)
+    {
+        Console.WriteLine("I am private pamaterized constructor, {0}:{1}", a, b);
+    }
+
+    public PrivateConstUser(int a, int b)
+    {
+        Num1 = a;
+        Num2 = b;
+        Total = a + b;
+    }
+
+    public PrivateConstUser(string a, string b)
+    {
+        name = a;
+        location = b;
+    }
+}
+
+//_______PRIVATE CONST_______
+PrivateConstUser privateConst = new(2, 3);
+PrivateConstUser privateConst2 = new("Keshav", "Dholpur");
+Console.WriteLine($"Total a+b = {privateConst.Total}");
+Console.WriteLine($"Name: {PrivateConstUser.name}, Location: {PrivateConstUser.location}");
+
+/*Output:
+Total a+b = 5
+Name: Keshav, Location: Dholpur
+*/
+```
 
 ### C# Constructor Overloading
 
