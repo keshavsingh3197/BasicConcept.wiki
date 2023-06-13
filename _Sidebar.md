@@ -1,6 +1,7 @@
 # Topics
 
 * [C#](./CSharp)
+  * [Operators](./CSharp#operator)
   * [Filters](./CSharp#filters)
   * [Ref and Out](./CSharp#ref-and-out)
   * [Boxing and Unboxing](./CSharp#boxing-and-unboxing)
