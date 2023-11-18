@@ -46,6 +46,6 @@
 ---
 
 * [API](./API)
-  * Types Of API
+  * [Types Of API](./API#types-of-api)
 
 ---
