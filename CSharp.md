@@ -2,7 +2,6 @@
 
 ## Operator
 
-
 ---
 
 ## Filters
