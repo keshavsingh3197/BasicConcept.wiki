@@ -442,3 +442,75 @@ Following are the important points which we need to remember about indexers in c
 > References
 
 - [https://www.tutlane.com/tutorial/csharp/csharp-indexer](https://www.tutlane.com/tutorial/csharp/csharp-indexer)
+
+## Diff b/w const, static and readonly
+
+| Modifier   | Scope        | Lifetime         | Assigned At                          | Can Be Static            | Can Change After Assignment | Access Through              | Typical Use Case                                     |
+|------------|--------------|------------------|--------------------------------------|--------------------------|-----------------------------|-----------------------------|------------------------------------------------------|
+| `const`    | Class        | Application      | Declaration (Compile Time)           | Implicitly (Always)      | No                          | Class Name                  | Primitive/enum values known at compile time          |
+| `readonly` | Instance/Class | Object/Application | Constructor or Declaration (Runtime) | Explicitly (when combined with `static`) | No                          | Object Reference or Class Name | Values computed at runtime but immutable after construction |
+| `static`   | Class        | Application      | Constructor, Field Initializer, or Any Method (Runtime) | Yes (Inherently)          | Yes (unless combined with `readonly`) | Class Name                  | Shared data or methods that do not require an instance of the class |
+
+<details>
+<summary>More info</summary>
+
+In C#, `const`, `readonly`, and `static` are modifiers that can be applied to fields and properties to control their behavior and accessibility. Here's a breakdown of their differences:
+
+1. `const` (Constant):
+   - A `const` field is a compile-time constant, meaning its value is set at compile time and cannot be changed.
+   - It is implicitly static, and you must assign a value to it at the time of its declaration.
+   - The value of a `const` field is the same across all instances of the class, and you access it using the class name rather than an instance of the class.
+   - It can only be used with primitive types (such as `int`, `double`, `string`, etc.) and enum types.
+
+Example:
+
+```c#
+public class MyClass
+{
+    public const int MyConstant = 42;
+}
+// Usage: int value = MyClass.MyConstant;
+```
+
+2. `readonly` (Read-only):
+   - A `readonly` field can be assigned only during initialization or in the constructor of the class in which it is declared.
+   - It is not static by default (but can be made static explicitly), meaning its value can be different across instances of the class.
+   - If you declare a `readonly` field as static, its value will be the same for all instances, just like a `const`, but it can be assigned a value that is computed at runtime, unlike a `const`.
+
+Example:
+
+```c#
+public class MyClass
+{
+    public readonly int MyReadOnlyField;
+
+    public MyClass(int value)
+    {
+        MyReadOnlyField = value; // Assignment is allowed only here or in a field initializer
+    }
+}
+// Usage: MyClass myClass = new MyClass(10); int value = myClass.MyReadOnlyField;
+```
+
+3. `static`:
+   - A `static` field belongs to the type itself rather than to any specific instance of the class.
+   - A `static` field is initialized once and retains its value between calls.
+   - `static` fields can be modified at any time, unless they are also marked as `readonly`.
+
+Example:
+
+```c#
+public class MyClass
+{
+    public static int MyStaticField = 0;
+}
+// Usage: MyClass.MyStaticField = 10; int value = MyClass.MyStaticField;
+```
+
+In summary:
+
+- `const` is for compile-time constants, with values known at compile time and unchangeable at runtime.
+- `readonly` is for fields that should not be changed after the constructor has finished executing, but their initial values can be computed at runtime.
+- `static` means the field is associated with the type rather than with any instance, and it can be modified unless it's combined with `readonly`.
+
+</details>
