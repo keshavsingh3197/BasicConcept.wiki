@@ -514,3 +514,43 @@ In summary:
 - `static` means the field is associated with the type rather than with any instance, and it can be modified unless it's combined with `readonly`.
 
 </details>
+
+## Lazy Loading
+
+- Lazy loading is basically loading data when its required, not at the time when the object instance is created, the lazy loading technique can help boosting application performance  some extent if used correctly.
+
+- Example
+
+```text
+Think of real-time business scenario, when you want to create a client object along with client order list, now in general you probably will have order list property in client object, so when a new instance of client object is created, the order list also will be loaded at the same time. If the order list is long, that will take longer the execution time, when you may not need those data while accessing other client class property, which can be avoided by using lazy class, you can load the data only when the data is required.
+```
+
+```c#
+public class data
+{
+    public static List<int> GetList1()
+    {
+        List<int> list1 = new List<int>();
+        for (int i = 0; i <= 5000000; i++)
+        {
+                list1.Add(i);
+        }
+        return list1;
+    }
+
+    public static Lazy<List<int>> GetList3()
+    {
+        Lazy<List<int>> list3 = new Lazy<List<int>>();
+        for (int i = 0; i <= 5000000; i++)
+        {
+            list3.Value.Add(i);
+        }
+        return list3;
+    }
+}
+
+```
+
+```text
+You will be surprised to see the execution time; the lazy list took half time to perform than the normal list object.
+```

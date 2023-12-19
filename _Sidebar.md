@@ -49,3 +49,11 @@
   * [Types Of API](./API#types-of-api)
 
 ---
+
+* [SQL](./SQL)
+
+---
+
+* [EF](./EF)
+
+---
