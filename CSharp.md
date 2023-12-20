@@ -554,3 +554,59 @@ public class data
 ```text
 You will be surprised to see the execution time; the lazy list took half time to perform than the normal list object.
 ```
+
+## Concurrency & Parallelism
+
+- Concurrency refers to the ability of an application to deal with multiple tasks at the same time. Concurrency does not necessarily mean that these tasks are actually running simultaneously; it means that the tasks can start, run, and complete in overlapping time periods, and the architecture is such that it can handle multiple tasks at once. Concurrency is about structure.
+
+```c#
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+
+class ConcurrencyExample
+{
+    static void Main()
+    {
+        Task task1 = Task.Run(() => DoTask("Task 1"));
+        Task task2 = Task.Run(() => DoTask("Task 2"));
+
+        Task.WaitAll(task1, task2);
+    }
+
+    static void DoTask(string name)
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            Thread.Sleep(1000); // Simulate work
+            Console.WriteLine($"{name} - iteration {i}");
+        }
+    }
+}
+```
+
+- Parallelism is about execution. It refers to the simultaneous execution of multiple tasks or processes. This requires a system with multiple processing units (cores). Parallelism is possible when tasks are independent or can be broken into independent subtasks which can be processed simultaneously.
+
+```c#
+using System;
+using System.Threading.Tasks;
+
+class ParallelismExample
+{
+    static void Main()
+    {
+        Parallel.Invoke(
+            () => DoTask("Task 1"),
+            () => DoTask("Task 2")
+        );
+    }
+
+    static void DoTask(string name)
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            Console.WriteLine($"{name} - iteration {i}");
+        }
+    }
+}
+```

@@ -135,3 +135,101 @@ DEALLOCATE employee_cursor;
 - Unique index – doesn't allow duplicates in a table column and hence helps maintain data integrity.
 - Clustered index – defines the physical order of records of a database table and performs data searching based on the key values. A table can have only one clustered index.
 - Non-clustered index – keeps the order of the table records that doesn't match the physical order of the actual data on the disk. It means that the data is stored in one place and a non-clustered index – in another one. A table can have multiple non-clustered indexes.
+
+## `TRUNCATE`, `DELETE`, and `DROP` command diffs
+
+- Used to remove data from a database, but they operate in distinct ways and have different consequences.
+
+`DELETE`
+
+- Description: `DELETE` is used to remove one or more rows from a table based on a condition. It is a DML (Data Manipulation Language) operation.
+- Scope: Can target specific rows based on a `WHERE` clause or all rows if no condition is specified.
+- Effect on Indexes and Constraints: Maintains all the indexes, constraints, and triggers.
+- Undo Operation: Changes can be rolled back if executed within a transaction.
+- Performance: Slower than `TRUNCATE` because it logs individual row deletions.
+- Space Reclaiming: Does not reclaim space from the table unless it is a heap table.
+- Reset Identity: Does not reset identity columns.
+
+```c#
+DELETE FROM Employees WHERE Department = 'Sales';
+```
+
+`TRUNCATE`
+
+- Description: `TRUNCATE` is used to remove all rows from a table. It is a DDL (Data Definition Language) operation.
+- Scope: Removes all rows from a table, cannot use a `WHERE` clause.
+- Effect on Indexes and Constraints: Maintains the table structure but resets any identity columns.
+- Undo Operation: Cannot be rolled back in some databases (like MySQL), but can be in others (like SQL Server) if executed within a transaction.
+- Performance: Faster than `DELETE` because it operates at the table level and does not log individual row deletions.
+- Space Reclaiming: Reclaims space from the table (depends on the database system).
+- Reset Identity: Resets identity columns to their seed value.
+
+```c#
+TRUNCATE TABLE Employees;
+```
+
+`DROP`
+
+- Description: `DROP` is used to remove an entire table from the database. It is a DDL operation.
+- Scope: Removes the table structure along with its data.
+- Effect on Indexes and Constraints: Removes all indexes, constraints, triggers, permissions, and dependencies associated with the table.
+- Undo Operation: Cannot be rolled back unless a backup is restored.
+- Performance: Generally fast because it removes the table in its entirety.
+- Space Reclaiming: Reclaims all space used by the table.
+- Reset Identity: Not applicable as the table is removed.
+
+```c#
+DROP TABLE Employees;
+```
+
+`Diagram`
+
+```text
+ Before any operation:
++--------------------------+
+|         Employees        |
+|--------------------------|
+| ID | Name    | Department|
+|----|---------|-----------|
+| 1  | John    | Sales     |
+| 2  | Jane    | Marketing |
+| 3  | Bob     | Sales     |
++--------------------------+
+
+After DELETE FROM Employees WHERE Department = 'Sales':
++--------------------------+
+|         Employees        |
+|--------------------------|
+| ID | Name    | Department|
+|----|---------|-----------|
+| 2  | Jane    | Marketing |
++--------------------------+
+
+After TRUNCATE TABLE Employees:
++--------------------------+
+|         Employees        |
+|--------------------------|
+| ID | Name    | Department|
++--------------------------+
+(Table structure remains but no data)
+
+After DROP TABLE Employees:
+(Table and data no longer exist in the database)
+```
+
+| Feature               | DELETE                                                       | TRUNCATE                                                    | DROP                                                      |
+|-----------------------|--------------------------------------------------------------|-------------------------------------------------------------|-----------------------------------------------------------|
+| Description           | Removes one or more rows from a table.                       | Removes all rows from a table.                              | Removes the entire table structure and its data.          |
+| SQL Type              | DML (Data Manipulation Language)                             | DDL (Data Definition Language)                              | DDL (Data Definition Language)                            |
+| Scope                 | Specific rows based on `WHERE` clause or all rows if no condition. | Entire table; cannot use `WHERE` clause.                     | Entire table, including structure and data.               |
+| Effect on Indexes/Constraints | Maintains indexes and constraints.                       | Maintains table structure but resets identity columns.      | Removes all indexes, constraints, and associated objects. |
+| Undo Operation        | Can be rolled back within a transaction.                     | Depends on DBMS; may be rolled back within a transaction.   | Cannot be rolled back (unless a backup is restored).      |
+| Performance           | Slower due to row-level logging.                             | Faster as it operates at the table level without logging rows. | Generally fast as it removes the table entirely.         |
+| Space Reclaiming      | Does not reclaim space unless it's a heap table.             | Reclaims space from the table (depends on DBMS).            | Reclaims all space used by the table.                     |
+| Reset Identity        | Does not reset identity columns.                             | Resets identity columns to their seed value.                | Not applicable (table is dropped).                        |
+
+### Examples
+
+- **DELETE**: `DELETE FROM Employees WHERE Department = 'Sales';`
+- **TRUNCATE**: `TRUNCATE TABLE Employees;`
+- **DROP**: `DROP TABLE Employees;`
