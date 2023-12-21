@@ -1,6 +1,8 @@
 # Topics
 
 * [C#](./CSharp)
+  * [GOF](./GOF)
+  * [.Net](./Dot_Net)
   * [Operators](./CSharp#operator)
   * [Filters](./CSharp#filters)
   * [Ref and Out](./CSharp#ref-and-out)
