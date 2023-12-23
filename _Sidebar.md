@@ -41,9 +41,9 @@
 
 * [GOF](./GOF)
   * Creational
-    * [Abstract](./GOF_Design_Pattern/Creational/Abstract)
+    * [Abstract](./GOF_Design_Pattern/Creational/Abstract.md)
     * [Builder]
-    * [Factory](./GOF_Design_Pattern/Creational/Factory)
+    * [Factory](./GOF_Design_Pattern/Creational/Factory.md)
     * [Prototype]
     * [Singleton]
   * Structural
