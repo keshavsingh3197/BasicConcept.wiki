@@ -12,9 +12,9 @@ Gangs of Four Design Patterns is the collection of 23 design patterns from the b
 
 ### Creational(5)
 
-- [Abstract](./GOF%20Design%20Patterns/Creational/Abstract)
+- [Abstract](./GOF_Design_Pattern/Creational/Abstract)
 - Builder
-- [Factory](./GOF%20Design%20Patterns/Creational/Factory)
+- [Factory](./GOF_Design_Pattern/Creational/Factory)
 - Prototype
 - Singleton
 
