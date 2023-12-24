@@ -12,9 +12,9 @@ Gangs of Four Design Patterns is the collection of 23 design patterns from the b
 
 ### Creational(5)
 
-* [Abstract](./GOF_Design_Pattern/Creational/Abstract.md)
+* [Abstract](./Abstract)
 * Builder
-* [Factory](./GOF_Design_Pattern/Creational/Factory.md)
+* [Factory](./Factory)
 * Prototype
 * Singleton
 
@@ -24,9 +24,9 @@ Gangs of Four Design Patterns is the collection of 23 design patterns from the b
 * Bridge
 * Composite
 * Decorator
-* [Facade](./GOF_Design_Pattern/Structural/facade)
-* FlyWeight
-* Proxy
+* [Facade](./facade)
+* [FlyWeight](./Flyweight)
+* [Proxy](./proxy)
 
 ### Behavioral(11)
 
