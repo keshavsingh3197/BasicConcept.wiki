@@ -2,6 +2,13 @@
 
 - It involves creating a facade class that encapsulates the complexities of the subsystem and provides a simpler interface to the clients. This allows clients to interact with the subsystem without being concerned about its internal complexities, promoting loose coupling and easier maintainability.
 
+## Example
+
+```text
+For example, When someone calls the restaurant, suppose, for ordering pizza or some other food, then the operator on behalf of the restaurant gives the voice interface which is actually the facade for their customers.
+
+Customers place their orders just by talking to the operator and they don’t need to bother about how they will prepare the pizza, what all operations will they perform, on what temperature they will cook, etc.
+```
 
 ```c#
 // Subsystem Classes
@@ -55,3 +62,7 @@ public class Client
     }
 }
 ```
+
+## References
+
+- [https://www.c-sharpcorner.com/article/facade-design-pattern-using-c-sharp/](https://www.c-sharpcorner.com/article/facade-design-pattern-using-c-sharp/)

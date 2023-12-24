@@ -1,20 +1,5 @@
 # GOF
 
-* [C#](./CSharp)
-  * [GOF](./GOF)
-  * [.Net](./Dot_Net)
-  * [Operators](./CSharp#operator)
-  * [Filters](./CSharp#filters)
-  * [Ref and Out](./CSharp#ref-and-out)
-  * [Boxing and Unboxing](./CSharp#boxing-and-unboxing)
-  * [DI](./CSharp#di)
-  * [What are the features of C#?](./CSharp#what-are-the-features-of-c)
-  * [What is Asynchronous and synchronous with example in c#](./CSharp#what-is-asynchronous-and-synchronous-with-example-in-c)
-  * [Delegates and Events](./CSharp#delegates-and-events)
-  * [what is signature of method in c#](./CSharp#what-is-signature-of-method-in-c)
-  * [Comments](./CSharp#comments)
-  * [Indexer](./CSharp#indexer)
-
 ```text
 Gangs of Four Design Patterns is the collection of 23 design patterns from the book “Design Patterns: Elements of Reusable Object-Oriented Software”.
 ```
