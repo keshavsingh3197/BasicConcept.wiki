@@ -30,14 +30,14 @@ Gangs of Four Design Patterns is the collection of 23 design patterns from the b
 
 ### Behavioral(11)
 
-Chain of Responsibility
-Command
-Interpreter
-Iterator
-Mediator
-Memento
-Observer
-Strategy
-State
-Template Method
-Visitor
+* Chain of Responsibility
+* Command
+* Interpreter
+* Iterator
+* Mediator
+* Memento
+* Observer
+* Strategy
+* State
+* Template Method
+* Visitor

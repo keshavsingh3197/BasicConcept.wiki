@@ -117,9 +117,27 @@ public IActionResult About()
 - Singleton Service
   - Singleton service is only created when it is called for the first time. In the next subsequent requests, the same instance is provided.
 
+### Injecting service with different lifetimes into another
+
+Be careful, while injecting service into another service with a different lifetime
+
+Consider the example of Singleton Service, which depends on another Service which is registered with say the transient lifetime.
+
+When the request comes for the first time a new instance of the singleton is created. It also creates a new instance of the transient object and injects into the Singleton service.
+
+When the second request arrives the instance of the singleton is reused. The singleton already contains the instance of the transient service Hence it is not created again. This effectively converts the transient service into the singleton.
+
+The services with the lower lifetime injected into service with a higher lifetime would change the lower lifetime service to a higher lifetime. This will make debugging the application very difficult and should be avoided at all costs.
+
+Hence, remember the following rules
+
+- Never inject Scoped & Transient services into Singleton service.
+- Never inject Transient services into scoped service
+
 > References
 
 - [https://stackify.com/dependency-injection-c-sharp/](https://stackify.com/dependency-injection-c-sharp/)
+- [https://www.tektutorialshub.com/asp-net-core/asp-net-core-dependency-injection-lifetime/](https://www.tektutorialshub.com/asp-net-core/asp-net-core-dependency-injection-lifetime/)
 
 ## What are the features of C#?
 

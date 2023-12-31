@@ -19,9 +19,19 @@ For example, you have one image, and you want thousands of copies of that image.
 
 - Intrinsic states are things that are Constants and Stored in Memory.
 
+```text
+> This is the shareable part of the state of an object, which is stored in the flyweight.
+> It is independent of the flyweight's context and is immutable.
+```
+
 `Extrinsic`
 
 - Extrinsic states are things that are not constant and need to be calculated on the Fly; hence, they can not be stored in memory.
+
+```text
+This is the non-shareable part, which must be provided by the client when it calls the flyweight's methods.
+It is dependent on and varies with the flyweight's context.
+```
 
 > Example
 
