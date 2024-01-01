@@ -644,3 +644,19 @@ class ParallelismExample
 | Multiple Inheritance      | Supports multiple inheritance (a class can implement multiple interfaces). | Does not support multiple inheritance (a class can inherit only one abstract class). |
 | Versioning                | Adding new members to an interface breaks existing implementers. | New methods can be added as abstract or virtual, allowing subclasses to optionally override them. |
 | Purpose                   | Defines a contract that implementing classes must follow. | Serves as a base class to define common behavior and provide a common structure. |
+
+## Diff b/w list and arrayList
+
+| Feature                 | `List<T>`                        | `ArrayList`                       |
+|-------------------------|----------------------------------|---------------------------------|
+| Type Safety             | Type-safe, stores elements of a specific type. | Not type-safe, stores elements of any type (object). |
+| Performance             | Generally better performance due to type-safety. | Can suffer performance penalties due to boxing and unboxing when storing value types. |
+| Generics                | Supports generics.               | Does not support generics.       |
+| Namespace               | System.Collections.Generic       | System.Collections              |
+| Requires Casting        | No casting needed when retrieving elements. | Requires casting when retrieving non-object types. |
+| Methods and Properties  | Provides a range of methods and properties designed for generic collections. | Provides methods and properties common to all non-generic collections. |
+| Introduced in Version   | .NET 2.0 (with generics)         | .NET 1.0 (before generics were introduced) |
+| Null Values             | Can store null if the type T is a reference type. | Can store null.                  |
+| Capacity Management     | Automatically resizes. Has a `Capacity` property to manage the underlying array size. | Automatically resizes. Has a `Capacity` property to manage the underlying array size. |
+| Sorting                 | Provides a `Sort` method that works with `IComparer<T>` or Comparison<T> delegates. | Provides a `Sort` method that requires an `IComparer` implementation. |
+| Thread-Safety           | Not thread-safe (like most collection classes). Use `Concurrent` collections for thread-safe operations. | Not thread-safe. |
