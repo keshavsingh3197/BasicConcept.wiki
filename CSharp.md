@@ -628,3 +628,19 @@ class ParallelismExample
     }
 }
 ```
+
+## Diff b/w Interface and Abstract class
+
+| Feature                   | Interface                                              | Abstract Class                                        |
+|---------------------------|--------------------------------------------------------|-------------------------------------------------------|
+| Instantiation             | Cannot be instantiated.                                | Cannot be instantiated.                               |
+| Implementation            | Cannot have any implementation, only method signatures. | Can have both abstract methods and concrete methods.   |
+| Fields                    | Cannot have fields.                                    | Can have fields.                                      |
+| Constructors/Destructors  | Cannot have constructors or destructors.               | Can have constructors and destructors.                |
+| Access Modifiers          | Members are implicitly public.                         | Members can have various access modifiers.            |
+| Inheritance                | A class can implement multiple interfaces.            | A class can inherit from only one abstract class.     |
+| Default Behavior          | Cannot provide default behavior.                       | Can provide default behavior.                         |
+| Property Definitions      | Can define properties, but not their accessors.       | Can define properties with accessors.                 |
+| Multiple Inheritance      | Supports multiple inheritance (a class can implement multiple interfaces). | Does not support multiple inheritance (a class can inherit only one abstract class). |
+| Versioning                | Adding new members to an interface breaks existing implementers. | New methods can be added as abstract or virtual, allowing subclasses to optionally override them. |
+| Purpose                   | Defines a contract that implementing classes must follow. | Serves as a base class to define common behavior and provide a common structure. |
