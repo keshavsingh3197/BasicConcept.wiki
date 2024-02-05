@@ -34,6 +34,7 @@
 15. [Concurrency & Parallelism](#concurrency--parallelism)
 16. [Diff b/w Interface and Abstract class](#diff-bw-interface-and-abstract-class)
 17. [Diff b/w list and arrayList](#diff-bw-list-and-arraylist)
+18. [Diff b/w IEnumerable, ICollection and IList](#ienumerable-icollection-and-ilist)
 
 ## Operator
 
@@ -695,3 +696,50 @@ class ParallelismExample
 | Capacity Management     | Automatically resizes. Has a `Capacity` property to manage the underlying array size. | Automatically resizes. Has a `Capacity` property to manage the underlying array size. |
 | Sorting                 | Provides a `Sort` method that works with `IComparer<T>` or Comparison<T> delegates. | Provides a `Sort` method that requires an `IComparer` implementation. |
 | Thread-Safety           | Not thread-safe (like most collection classes). Use `Concurrent` collections for thread-safe operations. | Not thread-safe. |
+
+## IEnumerable, ICollection and IList
+
+In C#, `ICollection`, `IEnumerable`, and `IList` are interfaces that represent different levels of collection functionality in the System.Collections and System.Collections.Generic namespaces.
+
+Here's a brief overview of each, along with their differences:
+
+1. `IEnumerable` (or `IEnumerable<T>` for generics):
+
+- This is the most basic interface of the three. It allows the implementing collection to be enumerated, which means you can iterate through the collection using a `foreach` loop.
+- It defines a single method, `GetEnumerator()`, which returns an `IEnumerator` (or `IEnumerator<T>` for generics) that provides the ability to iterate through the collection.
+- All collections that can be iterated over implement this interface.
+
+2. `ICollection` (or `ICollection<T>` for generics):
+
+- This interface extends `IEnumerable` and represents a general collection that can be enumerated.
+- `ICollection` provides additional functionality, such as the ability to get the count of elements (`Count` property), add or remove items from the collection (if not read-only), and check if the collection contains a specific item.
+- It also includes methods for copying the elements to an array (`CopyTo`) and getting a value indicating whether the collection is read-only.
+
+3. `IList` (or `IList<T>` for generics):
+
+- `IList` extends `ICollection` and represents a collection of objects that can be individually accessed by index.
+- It provides functionality for adding, removing, and inserting items at a specified index, as well as retrieving items by their index.
+- `IList` also has an `IndexOf` method that returns the index of a specific item in the list, and an `IsFixedSize` property indicating whether the list has a fixed size.
+
+In summary:
+
+- `IEnumerable` is for iteration.
+- `ICollection` adds counting, adding, and removing capabilities, as well as the ability to test for containment and to copy the collection to an array.
+- `IList` includes all of the above, plus the ability to manipulate the collection by index.
+
+| Feature/Method       | IEnumerable | ICollection | IList       |
+|----------------------|-------------|-------------|-------------|
+| Enumeration          | Yes         | Yes         | Yes         |
+| Counting Elements    | No          | Yes         | Yes         |
+| Adding Elements      | No          | Yes*        | Yes*        |
+| Removing Elements    | No          | Yes*        | Yes*        |
+| Clearing Collection  | No          | Yes*        | Yes*        |
+| Contains             | No          | Yes         | Yes         |
+| Copy To Array        | No          | Yes         | Yes         |
+| Read-Only Collection | No          | Yes         | Yes         |
+| Access by Index      | No          | No          | Yes         |
+| Insert at Index      | No          | No          | Yes*        |
+| Remove at Index      | No          | No          | Yes*        |
+| Index Of             | No          | No          | Yes         |
+| Fixed Size           | No          | No          | Yes**       |
+

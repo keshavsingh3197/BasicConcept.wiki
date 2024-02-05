@@ -233,3 +233,40 @@ After DROP TABLE Employees:
 - **DELETE**: `DELETE FROM Employees WHERE Department = 'Sales';`
 - **TRUNCATE**: `TRUNCATE TABLE Employees;`
 - **DROP**: `DROP TABLE Employees;`
+
+## ACID Properties
+
+ACID is an acronym that stands for Atomicity, Consistency, Isolation, and Durability. These are the four key properties that define the transaction guarantees of a database system, ensuring the reliability of transactions in SQL databases.
+
+Here's a brief overview of each ACID property:
+
+1. Atomicity:
+   - Ensures that all operations within a transaction are completed successfully. If any part of the transaction fails, the entire transaction fails, and the database state is left unchanged.
+   - Example: If you're transferring money from one bank account to another, atomicity guarantees that both the debit and credit occur together. If either fails, neither action is performed.
+
+2. Consistency:
+   - Ensures that a transaction can only bring the database from one valid state to another, maintaining the integrity of the database by enforcing rules, constraints, and triggers.
+   - Example: When adding a row to a table with a foreign key constraint, consistency ensures that the foreign key value exists in the referenced table.
+
+3. Isolation:
+   - Ensures that the concurrent execution of transactions leaves the database in the same state that would have been obtained if the transactions were executed sequentially.
+   - Example: If two transactions are making changes to the same data, isolation ensures that each transaction is unaware of the other, preventing data corruption.
+
+4. Durability:
+   - Guarantees that once a transaction has been committed, it will remain so, even in the event of a system failure. This usually involves the use of transaction logs that are written to permanent storage.
+   - Example: If a transaction has been committed and the system crashes shortly after, the changes made by the transaction will not be lost.
+
+Here is a simple ASCII art diagram that represents the concept of ACID properties in the context of a transaction:
+
++-----------------+           +-----------------+
+|    Transaction  |           |    Database     |
+|                 |           |                 |
+| +-----------+   |  ACID     | +-------------+ |
+| | Atomicity |----------->   | | Consistency | |
+| +-----------+   |           | +-------------+ |
+| +-----------+   |           | +-------------+ |
+| | Isolation |----------->   | | Durability  | |
+| +-----------+   |           | +-------------+ |
++-----------------+           +-----------------+
+
+In this diagram, the "Transaction" box represents a transaction in progress, which adheres to the ACID properties on the right, ensuring that the "Database" maintains its integrity, reliability, and correctness.
