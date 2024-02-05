@@ -258,6 +258,7 @@ Here's a brief overview of each ACID property:
 
 Here is a simple ASCII art diagram that represents the concept of ACID properties in the context of a transaction:
 
+```text
 +-----------------+           +-----------------+
 |    Transaction  |           |    Database     |
 |                 |           |                 |
@@ -268,5 +269,6 @@ Here is a simple ASCII art diagram that represents the concept of ACID propertie
 | | Isolation |----------->   | | Durability  | |
 | +-----------+   |           | +-------------+ |
 +-----------------+           +-----------------+
+```
 
 In this diagram, the "Transaction" box represents a transaction in progress, which adheres to the ACID properties on the right, ensuring that the "Database" maintains its integrity, reliability, and correctness.
