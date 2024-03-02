@@ -35,6 +35,8 @@
 16. [Diff b/w Interface and Abstract class](#diff-bw-interface-and-abstract-class)
 17. [Diff b/w list and arrayList](#diff-bw-list-and-arraylist)
 18. [Diff b/w IEnumerable, ICollection and IList](#ienumerable-icollection-and-ilist)
+19. [Diff b/w Dynamic, Object and Reflection](#dynamic-object-and-reflection-diff)
+20. [Diff b/w MetData and Manifest](#diff-bw-metadata-and-manifest)
 
 ## Operator
 
@@ -743,3 +745,76 @@ In summary:
 | Index Of             | No          | No          | Yes         |
 | Fixed Size           | No          | No          | Yes**       |
 
+## Dynamic, Object and Reflection DIFF
+
+| Aspect          | Dynamic                           | Object                             | Reflection                            |
+|-----------------|-----------------------------------|------------------------------------|---------------------------------------|
+| Type checking   | At runtime                        | At compile time (unless casting)   | At runtime                            |
+| Performance     | Slower (runtime type checking)    | Faster (statically typed)          | Slower (overhead of metadata)         |
+| Complexity      | Simpler (easy syntax)             | Simple (base type for all objects) | More complex (API understanding)      |
+| Control         | Less control (runtime binding)    | Moderate control (type casting)    | More control (detailed type manipulation) |
+| Error detection | At runtime                        | At compile time and runtime (when casting) | Mostly at runtime                      |
+| Use Cases       | Interop with dynamic languages, handling unknown types at compile time | General OOP, storing mixed types in non-generic collections | Dynamic type creation and manipulation, advanced scenarios like plugin architectures |
+
+## Diff b/w MetaData and Manifest
+
+| Aspect        | Metadata                                                         | Manifest                                                         |
+|---------------|------------------------------------------------------------------|------------------------------------------------------------------|
+| Definition    | Information describing the types, members, and references in an assembly. | Part of the metadata containing assembly identity and file list. |
+| Contains      | - Type definitions<br>- Member signatures<br>- Custom attributes<br>- Security information | - Assembly's identity (name, version, culture)<br>- File list<br>- Assembly references<br>- Assembly-level attributes |
+| Used by       | - CLR for loading and execution<br>- Tools for reflection and inspection | - CLR for resolving assembly dependencies<br>- Versioning and compatibility checks |
+| Location      | Stored in metadata tables within the assembly.                   | A specific section within the metadata of the assembly.          |
+| Accessibility | Can be accessed using reflection in code.                        | Can be viewed using tools like ILDASM or reflection in code.     |
+| Example       | `Type.GetTypeInfo()`, `MemberInfo[]` members = type.GetMembers() | `AssemblyName name = assembly.GetName()`                         |
+
+Imagine a .NET assembly as a book. The book represents the compiled code, which is the assembly.
+
+1. Metadata is like the detailed table of contents and index of the book. It includes information about every chapter, section, and significant term used in the book. In the context of an assembly, these would be the classes, methods, properties, fields, and other types, as well as their signatures and attributes.
+
+2. The Manifest is like the summary page of the book that contains the book's title, edition, a list of authors, and the ISBN. In terms of an assembly, this includes the assembly's name, version, culture, and other assembly-level information.
+
+Here's a code example to illustrate how you might encounter metadata and manifest information in a .NET Core application.
+
+```c#
+using System;
+using System.Reflection;
+
+// Define a simple class with some metadata (class name, method, property)
+public class ExampleClass
+{
+    public string ExampleProperty { get; set; }
+
+    public void ExampleMethod()
+    {
+        Console.WriteLine("This is an example method.");
+    }
+}
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        // Getting the assembly of the ExampleClass
+        Assembly assembly = typeof(ExampleClass).Assembly;
+
+        // Accessing the Manifest: Assembly Name
+        Console.WriteLine("Assembly Name: " + assembly.GetName().Name);
+
+        // Accessing the Manifest: Version
+        Console.WriteLine("Version: " + assembly.GetName().Version);
+
+        // Accessing the Metadata: Types
+        Type[] types = assembly.GetTypes();
+        foreach (var type in types)
+        {
+            Console.WriteLine("Type: " + type.Name);
+            // Accessing the Metadata: Members (methods, properties, fields, etc.)
+            MemberInfo[] members = type.GetMembers();
+            foreach (var member in members)
+            {
+                Console.WriteLine("Member: " + member.Name);
+            }
+        }
+    }
+}
+```
